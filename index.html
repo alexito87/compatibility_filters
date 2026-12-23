@@ -1,31 +1,130 @@
-<!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Макеты: подходящие товары</title>
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>CF-13 · Подходящие товары</title>
 <style>
-body{margin:0;background:#F5F6F9;font-family:Lato,sans-serif;color:#334155}
-main{max-width:880px;margin:0 auto;padding:48px 16px}
-h1{margin:0 0 8px;font-size:30px;color:#0F172A}
-p{margin:0 0 28px;color:#64748B}
-h2{margin:32px 0 12px;font-size:18px;color:#0F172A}
-a.card{display:block;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:16px 18px;margin-bottom:10px;color:#0F172A;text-decoration:none}
-a.card:hover{border-color:#FFCD00}
-a.card span{display:block;margin-top:4px;font-size:14px;color:#64748B}
+body{margin:0;background:#F5F6F9}
+a{color:#3B82F6;text-decoration:none}a:hover{color:#1D4ED8}
+.kf-nav{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:8px;color:#E2E8F0;font-size:15px}
+.kf-sub{display:block;padding:9px 14px 9px 26px;border-radius:8px;color:#CBD5E1;font-size:14px}
+.kf-label{font-size:14px;color:#334155;margin-bottom:6px;display:block}
+.kf-req{color:#EF4444}
+.kf-input{box-sizing:border-box;width:100%;height:38px;border:1px solid #E2E8F0;border-radius:6px;background:#fff;padding:0 12px;font:inherit;font-size:14px;color:#0F172A;display:flex;align-items:center;justify-content:space-between}
+.kf-ph{color:#64748B}
+.kf-li{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;font-size:14px;color:#334155}
+.kf-h2{margin:0 0 4px;font-size:20px;font-weight:700;color:#0F172A}
+.kf-hint{margin:0;font-size:13px;color:#64748B}
+
+body{margin:0;background:#F8F7FA}
+a{color:#2F2B3D;text-decoration:none}a:hover{color:#000}
+.lk-card{background:#fff;border-radius:6px;box-shadow:0 3px 12px rgba(47,43,61,.08)}
+.lk-label{display:block;font-size:13px;color:#2F2B3D;margin-bottom:6px}
+.lk-field{box-sizing:border-box;height:38px;border:1px solid #DBDADE;border-radius:6px;background:#fff;padding:0 12px;font:inherit;font-size:14px;color:#2F2B3D;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
+.lk-ph{color:#6F6B7D}
+.lk-chip{display:inline-block;background:#FFCD00;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:500;color:#201600}
+.lk-row{display:grid;grid-template-columns:120px minmax(0,1.6fr) 130px 120px 140px minmax(0,1.7fr) 44px 44px;gap:12px;align-items:center;padding:0 16px;min-height:76px;border-bottom:1px solid #EFEEF0;font-size:14px;color:#2F2B3D}
+.lk-th{min-height:46px;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#2F2B3D}
+.lk-door{width:28px;height:58px;border-radius:2px;background:#5B4636;margin-left:30px}
+.lk-handle{width:52px;height:18px;border-radius:9px;background:#B8BCC4;margin-left:18px}
+.lk-badge{display:inline-flex;align-items:center;border:0;border-radius:10px;padding:2px 8px;font:inherit;font-size:11px;font-weight:500;margin-left:6px;vertical-align:middle;cursor:pointer}
+.lk-iconbtn{width:36px;height:36px;border:0;background:none;border-radius:50%;display:flex;align-items:center;justify-content:center}
+
+*{box-sizing:border-box}body{font:14px/1.4 Lato,Arial,sans-serif;background:#f5f6f9;color:#334155}#bar,header,.line,.row,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}#bar{background:#0e1a33;padding:10px 2%;gap:5px;color:white}#bar button{background:transparent;color:#dae4f6;border:0}#bar .on,.yellow{background:#ffcd00;color:#141e31;border-color:#ffcd00}#bar b{margin-right:22px}#bar small{color:#c3cee0;margin-left:auto}button,input,select{font:inherit;color:inherit;background:white;padding:9px 12px;border:1px solid #dae1eb;border-radius:6px;max-width:100%}button{cursor:pointer}button:hover{box-shadow:inset 0 0 0 1px #90a3b8}button:disabled,select:disabled{opacity:.55;cursor:default}input,select{min-width:0;width:100%}input[type=checkbox],input[type=radio]{width:auto;accent-color:#265cc1}#app{display:flex;min-height:100vh}main{flex:1;min-width:0;padding:24px 3% 60px;max-width:1480px;margin:auto;margin-top:0}section,footer{background:white;border-radius:11px;padding:20px 24px;margin:16px 0}h1,h2,h3{color:#0f1c33;margin:0 0 6px}h1{font-size:26px}h2{font-size:19px}small,.hint{color:#687991;font-size:13px}.line{justify-content:space-between}.row{align-items:flex-start;margin:12px 0}.row>label,.col{flex:1;min-width:135px}label>span{display:block;margin-bottom:5px}i,.error{font-style:normal;color:#bf3541}.box{border:1px solid #dee5ee;border-radius:6px;overflow:auto;max-height:166px;margin-top:6px}.option{display:block;padding:7px 9px;cursor:pointer}.option:hover,.option:has(:checked){background:#eff5ff;color:#1852a9}.option:has(:disabled){opacity:.6}.set{background:#f6f8fc;padding:14px;border-radius:8px;margin:14px 0}.link{color:#2060bb;background:none;border:0;padding:5px;text-align:left}.chip{padding:5px 10px;background:#e4efff;color:#285eab;border-radius:6px;font-size:13px}table{border-collapse:collapse;width:100%;text-align:left}td,th{padding:12px 9px;border-bottom:1px solid #e8ecf1}th{font-weight:500;color:#637085;background:#f7f9fc;font-size:13px}footer{position:relative;box-shadow:0 -4px 16px #13254b0d;justify-content:flex-end;z-index:2}footer span{margin-right:auto}.scroll{overflow:auto}dialog{border:none;border-radius:12px;padding:26px;color:inherit;width:min(470px,94%)}dialog::backdrop{background:#0e1a3355}.badge{background:#dbf8fc;color:#006a78;font-size:12px;border:0;border-radius:12px;padding:3px 9px}.active{background:#00cfe8;color:#00262b}.green{background:#def6e9;color:#17723f}.inner{background:#f4fafc;padding:18px;border-left:3px solid #00cfe8}.inner table{background:white}.qty{width:72px}.lk{background:#f8f7fa;color:#2f2b3d}.lk section{box-shadow:0 3px 12px #2f2b3d10}.lk th{background:#f5f4f8}.ok{color:#146a49;background:#e3f7ef;padding:10px;border-radius:6px}.pic{display:inline-block;width:25px;height:47px;background:linear-gradient(90deg,#4b352a,#8e6e56);border:3px double #392d27;border-radius:2px;position:relative}.pic:after{content:'';position:absolute;top:50%;right:1px;background:#ddd;width:7px;height:3px}.handle{width:42px;height:9px;background:linear-gradient(#aaa,#eee,#717881);border-radius:8px;display:inline-block;position:relative}.handle:before{content:'';position:absolute;left:-3px;top:-6px;width:18px;height:18px;border-radius:50%;border:2px solid #929aa4}nav a{pointer-events:none}nav a.chosen{pointer-events:auto}summary{cursor:pointer}details{margin-top:7px}details[open] summary{color:#165bab}#toast{position:fixed;top:65px;right:24px;z-index:5;box-shadow:0 3px 15px #1232} @media(max-width:1050px){nav{display:none!important}}@media(max-width:660px){main{padding:14px}section,footer{padding:13px}.row>label,.col{flex-basis:100%}h1{font-size:21px}#bar small{display:none}#bar button{padding:7px}td{min-width:95px}}
 </style>
-</head>
-<body>
-<main>
-<h1>Подходящие (сопутствующие) товары</h1>
-<p>Макеты к эпику: правила подходящих товаров в Конфигураторе и отображение в каталоге Личного кабинета. Статичные экраны, данные в [скобках] — заглушки.</p>
-<h2>US-2 · Конфигуратор</h2>
-<a class="card" href="kf-rules.html">Список правил подходящих товаров<span>Каталоги → Правила подходящих товаров: поиск, добавление, редактирование, удаление</span></a>
-<a class="card" href="kf-rule-form.html">Форма правила<span>Поставщик, свойство и значение, наборы «группа / серия / модель», подходящие номенклатуры</span></a>
-<h2>US-4 · Личный кабинет</h2>
-<a class="card" href="lk-catalog-door.html">Каталог: дверь → подходящая фурнитура<span>Плашка «Есть подходящие» и раскрытый блок «Подходящие товары»</span></a>
-<a class="card" href="lk-catalog-handle.html">Каталог: ручка → подходящие двери<span>Обратное направление, режим добавления в заказ, пагинация</span></a>
-</main>
-</body>
-</html>
+<div id=bar><b>CF-13　/　Макеты</b><button onclick="list()">КФ · Правила</button><button onclick="edit(0)">КФ · Форма</button><button onclick="catalog(0)">ЛК · Дверь</button><button onclick="catalog(1)">ЛК · Ручка</button><button onclick="guide()">Как пройти сценарий</button><small>Демо-данные · до перезагрузки</small></div>
+<div id=app></div><dialog id=modal></dialog><div id=toast hidden class=ok></div>
+<template id=kf><nav aria-label="Главное меню" style="flex: 1 1 240px; max-width: 240px; background: #0E1A33; padding: 18px 12px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px">
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 0 6px 18px">
+      <span style="font-size: 30px; font-weight: 700; color: #FFCD00; letter-spacing: -1px">Ю</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="2" aria-hidden="true"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg>
+    </div>
+    <a class="kf-nav" href="#">Доступы<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+    <a class="kf-nav" href="#" style="background: #1F263E">Каталоги<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg></a>
+    <a class="kf-sub" href="#">Свойства</a>
+    <a class="kf-sub" href="#">Фильтры доступности номенклатуры</a>
+    <a class="kf-sub" href="#">Фильтры аналогов номенклатуры</a>
+    <a class="kf-sub chosen" onclick="list();return false" href="#" style="background: #344574; color: #FFFFFF; font-weight: 600">Правила подходящих товаров</a>
+    <a class="kf-sub" href="#">Свойства моделей</a>
+    <a class="kf-sub" href="#">Номенклатурные группы</a>
+    <a class="kf-sub" href="#">Поставщики</a>
+    <a class="kf-sub" href="#">Серии</a>
+    <a class="kf-sub" href="#">Модели</a>
+    <a class="kf-sub" href="#">Коллекции</a>
+    <a class="kf-nav" href="#">Экономика<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+    <a class="kf-nav" href="#">Конфигуратор<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+    <a class="kf-nav" href="#">Классификаторы<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+    <a class="kf-nav" href="#">История<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+  </nav></template><template id=lk><nav aria-label="Главное меню" style="flex: 0 0 64px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 18px; box-shadow: 0 0 10px rgba(47,43,61,.06)">
+    <span style="font-size: 30px; font-weight: 600; color: #2F2B3D; margin-bottom: 14px">Ю</span>
+    <a href="#" aria-label="Дашборд" style="width: 44px; height: 40px; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F2B3D" stroke-width="1.8" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg></a>
+    <a href="#" aria-label="Пользователи" style="width: 44px; height: 40px; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F2B3D" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 010 8M22 21c0-3-2-5-4-5.5"/></svg></a>
+    <a href="#" aria-label="Каталог" style="width: 44px; height: 40px; border-radius: 6px; background: #FFCD00; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#201600" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></a>
+    <a href="#" aria-label="Мои документы" style="width: 44px; height: 40px; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F2B3D" stroke-width="1.8" aria-hidden="true"><path d="M8 3h9l3 3v13H8zM4 7v14h12"/></svg></a>
+    <a href="#" aria-label="Отгрузки" style="width: 44px; height: 40px; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F2B3D" stroke-width="1.8" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></a>
+  </nav></template>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),unique=a=>[...new Set(a)],join=a=>a.join(''),contains=(a,b)=>a.toLowerCase().includes(b.toLowerCase()),door='Дверь входная',sup='ООО «Максмид»',color='Цвет фурнитуры',guid=id=>'00000000-0000-4000-8000-'+String(id).padStart(12,'0')
+let db=[],rules=[],r,idx,timer,query='',mode,page,focusId,block,sort,qty={},stock=0,filters={}
+function add(n,g,p,s,m,c,price){let id=db.length;db.push({id,n,g,p,s,m,c,price,u:guid(id+1),finish:c==='Хром'?'Глянцевая':'Матовая'})}
+add('Ручка 26 FZ8-108-SX · хром 170 мм','Ручка','Интерключ','FZ8','26','Хром',45)
+add('Ручка 93 FZ8-119 · хром 150 мм','Ручка','Интерключ','FZ8','93','Хром',57)
+add('Глазок 60–90 мм · хром','Глазок','Оптика','Стандарт','60','Хром',12)
+add('Ручка 26 FZ8-108-SX · чёрная 170 мм','Ручка','Интерключ','FZ8','26','Чёрный',49)
+add('Петля врезная · хром','Петля','Интерключ','Петли','П1','Хром',16)
+for(let s of ['Сталлер 3К90','Сталлер Комфорт','Металюр'])for(let m of ['Лайн','Люкс'])for(let c of ['Хром','Чёрный'])for(let w of [860,960,1060])for(let side of ['L','R'])add(s+' '+m+' '+w+'×2050 '+side+' · '+c,door,s==='Металюр'?'Металюр':sup,s,m,c,1450+db.length*5)
+const blank=(g='')=>({g,s:'',models:[],ids:[]}),base={name:'Сталлер · хром',p:sup,a:color,v:'Хром',sets:[blank(door)],items:[0,1,2]}
+rules=[base,{...base,name:'Сталлер 3К90 · чёрная ручка',sets:[{...blank(door),s:'Сталлер 3К90'}],v:'Чёрный',items:[3]}]
+function screen(i,title,html){document.querySelectorAll('#bar button').forEach((x,j)=>x.classList.toggle('on',i===j));$('app').className=i>1?'lk':'';$('app').innerHTML=$(i>1?'lk':'kf').innerHTML+'<main><div class="line"><h1>'+title+'</h1><span class=hint>Республика Беларусь　 /　 '+(i>1?'Каталог':'Каталоги')+'</span></div>'+html+'</main>';scrollTo(0,0)}
+function msg(s){clearTimeout(timer);$('toast').hidden=false;$('toast').textContent=s;timer=setTimeout(()=>$('toast').hidden=true,2400)}
+function modal(s){$('modal').innerHTML=s+'<p><button onclick="$(\'modal\').close()">Закрыть</button></p>';$('modal').showModal()}
+function card(i){let d=db[i];modal('<h2>'+d.n+'</h2><p>'+[d.p,d.g,d.s,d.m].join(' / ')+'</p>GUID<br><small>'+d.u+'</small>')}
+function list(){screen(0,'Правила подходящих товаров','<section><div class=line><input style="max-width:420px" placeholder="Поиск по правилам и товарам" oninput="rows(this.value)"><button class=yellow onclick="edit(-1)">＋ Добавить правило</button></div><br><div class=scroll id=rows></div></section>');rows('')}
+function rows(q){$('rows').innerHTML='<table><tr><th>Название / поставщик</th><th>Условие</th><th>Где применять</th><th>Подходящие товары</th><th>Действия</th></tr>'+ (join(rules.map((x,i)=>{let sets=x.sets.map(y=>[y.g,y.s||'Все серии',y.models.join(', '),y.ids.map(j=>db[j].n).join(', ')].filter(Boolean).join(' / ')).join('<br>'),items=x.items.map(j=>db[j].n).join('<br>');return contains([x.name,x.p,x.a,x.v,sets,items].join(' '),q)?`<tr><td><button class=link onclick="edit(${i})">${esc(x.name)}</button><br><small>${x.p}</small></td><td>${x.a}<br><b>${x.v}</b></td><td>${sets}</td><td>${items}</td><td><button class=link onclick="edit(${i},true)">Копировать</button><button class=link style="color:#bb3845" onclick="del(${i})">Удалить</button></td></tr>`:''}))||'<tr><td colspan=5>Правила не найдены</td></tr>')+'</table>'}
+function del(i){if(confirm('Удалить правило «'+rules[i].name+'» и его связи?')){rules.splice(i,1);list()}}
+function edit(i,copy=false){idx=copy?-1:i;query='';r=rules[i]?structuredClone(rules[i]):{name:'',p:'',a:'',v:'',sets:[blank()],items:[]};if(copy)r.name+=' · копия'
+screen(1,copy?'Копирование правила':rules[i]?'Редактирование правила':'Новое правило',`<section><h2>Основные параметры</h2><div class=row><label><span>Название правила <i>*</i></span><input value="${esc(r.name)}" oninput="r.name=this.value;valid()"></label><label><span>Поставщик <i>*</i></span>${sel(unique(db.map(d=>d.p)),r.p,'Выберите поставщика','r.p=this.value;r.a=r.v=\'\';r.sets=[blank()];params()')}</label></div><div id=params></div></section>
+<section><div class=line><h2>Где применять</h2><span class=chip id=count></span></div><small>Выберите группу головных товаров. Чтобы охватить все серии, оставьте остальные поля пустыми.</small><div id=sets></div><button onclick="r.sets.push(blank());sets()">＋ Добавить набор</button> <button class=link onclick="preview()">Посмотреть отбор</button></section>
+<section><h2>Подходящие товары <i>*</i></h2><small>Вставьте наименования или GUID через точку с запятой. Проверьте совпадения и отметьте нужные позиции.</small><div class=row><input style="flex:1" id=q placeholder="Ручка 26; Глазок; GUID" oninput="query=this.value;find()"><button onclick="example()">Вставить пример</button></div><div id=found></div><div id=items></div></section>
+<footer><span id=state></span><button onclick="list()">Отмена</button><button class=yellow id=save onclick="save()">Сохранить</button></footer>`);params()}
+function sel(arr,val,def,code,disabled=false){return `<select ${disabled?'disabled':''} onchange="${esc(code)}"><option value="">${def}</option>${join(arr.map(a=>`<option ${a===val?'selected':''}>${a}</option>`))}</select>`}
+const pool=()=>db.filter(d=>d.p===r.p),value=(d,x)=>x.a===color?d.c:d.finish
+function radio(k,title,arr){return `<div class=col>${title} <i>*</i><div class=box><input type=search placeholder="Поиск" oninput="filterOpts(this)">${join(arr.map(a=>`<label class=option><input type=radio name=${k} value="${a}" ${r[k]===a?'checked':''} onchange="r.${k}=this.value;${k==='a'?"r.v=''":''};params()"> ${a}</label>`))||'<p class=hint>　Сначала выберите '+(k==='a'?'поставщика':'свойство')+'</p>'}</div></div>`}
+function filterOpts(el){el.parentElement.querySelectorAll('label').forEach(l=>l.style.display=contains(l.textContent,el.value)?'block':'none')}
+function params(){$('params').innerHTML='<div class=row>'+radio('a','Свойство',r.p?[color,'Поверхность']:[])+radio('v','Значение',r.a?unique(pool().map(d=>value(d,r))):[])+'</div>';sets()}
+function matches(d,x,y){return d.p===x.p&&value(d,x)===x.v&&d.g===y.g&&(!y.s||d.s===y.s)&&(!y.models.length||y.models.includes(d.m))&&(!y.ids.length||y.ids.includes(d.id))}
+function heads(x){return db.filter(d=>x.sets.some(y=>matches(d,x,y)))}
+function preview(){modal('<h2>Головные товары · '+heads(r).length+'</h2>'+join(heads(r).map(d=>'<p>'+d.n+'</p>')))}
+function toggle(a,b){if(a.includes(b))a.splice(a.indexOf(b),1);else a.push(b)}
+function multi(i,k,arr,def){let a=r.sets[i][k];return arr.length?`<details><summary>${a.length?a.map(j=>k==='ids'?db[j].n:j).join(', '):def}</summary><div class=box><input placeholder="Поиск" oninput="filterOpts(this)">${join(arr.map(j=>`<label class=option><input type=checkbox ${a.includes(j)?'checked':''} onchange="changeMulti(${i},'${k}',${esc(JSON.stringify(j))})"> ${k==='ids'?db[j].n:j}</label>`))}</div></details>`:'<div class=hint>'+def+'</div>'}
+function changeMulti(i,k,j){let y=r.sets[i];toggle(y[k],j);if(k==='models')y.ids=y.ids.filter(id=>y.models.includes(db[id].m));sets();let dt=$('set'+i+k).querySelector('details');if(dt)dt.open=true}
+function sets(){$('sets').innerHTML=join(r.sets.map((y,i)=>{let p=pool().filter(d=>d.g===y.g),m=p.filter(d=>d.s===y.s),ids=m.filter(d=>y.models.includes(d.m)&&value(d,r)===r.v).map(d=>d.id)
+return `<div class=set><div class=line><b>Набор ${i+1}</b>${r.sets.length>1?`<button class=link onclick="r.sets.splice(${i},1);sets()">Удалить набор</button>`:''}</div><div class=row><label><span>Номенклатурная группа <i>*</i></span>${sel(unique(pool().map(d=>d.g)),y.g,'Выберите группу',`r.sets[${i}]=blank(this.value);sets()`,!r.p)}</label><label><span>Серия</span>${sel(unique(p.map(d=>d.s)),y.s,'Все серии',`Object.assign(r.sets[${i}],{s:this.value,models:[],ids:[]});sets()`,!y.g)}</label><div class=col id=set${i}models>Модели${multi(i,'models',unique(m.map(d=>d.m)),'Все модели')}</div></div><div id=set${i}ids>Конкретные номенклатуры ${y.ids.length?`<button class=link onclick="r.sets[${i}].ids=[];sets()">Снять выбор (${y.ids.length})</button>`:''}${multi(i,'ids',ids,y.models.length&&!ids.length?'Нет совпадений по условию':y.models.length?'Все исполнения':'Все исполнения · для уточнения выберите модель')}</div></div>`}));find();items()}
+function allowed(d){return !r.sets.some(y=>y.g===d.g)}
+function example(){$('q').value=query='Петля; '+guid(2)+'; Ручка 93; Нет в справочнике';find()}
+function find(){let parts=unique(query.split(';').map(s=>s.trim()).filter(Boolean)),missing=[],hits=new Set;for(let s of parts){let a=db.filter(d=>allowed(d)&&(contains(d.n,s)||d.u===s.toLowerCase()));if(!a.length)missing.push(s);a.forEach(d=>hits.add(d.id))}
+$('found').innerHTML=!parts.length?'':(missing.length?'<p class=error>Нет совпадений среди доступных групп — '+esc(missing.join(' · '))+'</p>':'')+(hits.size?`<b>Найдено · ${hits.size}</b><div class=box>${join([...hits].map(j=>`<label class=option><input type=checkbox value=${j} ${r.items.includes(j)?'checked disabled':''}> ${db[j].n} <small>${r.items.includes(j)?'Уже добавлено':db[j].u}</small></label>`))}</div><p><button onclick="attach()">Добавить отмеченные</button></p>`:'')}
+function attach(){let a=[...$('found').querySelectorAll('input:checked:enabled')];if(!a.length)return msg('Отметьте товары');r.items.push(...a.map(el=>+el.value));query=$('q').value='';find();items()}
+function items(){$('items').innerHTML='<b>Выбрано · '+r.items.length+'</b>'+join(r.items.map(j=>`<div class=line style="border-bottom:1px solid #e7ebf1;padding:6px"><button class=link onclick="card(${j})">${db[j].n}</button><small>${allowed(db[j])?db[j].g:'Совпадает с головной группой'}</small><button aria-label="Убрать" onclick="toggle(r.items,${j});find();items()">×</button></div>`));valid()}
+function valid(){let n=heads(r).length;$('count').textContent='Головных товаров · '+n;let error=!r.name.trim()||!r.p||!r.v||r.sets.some(y=>!y.g)||!r.items.length?'Заполните обязательные поля':r.items.some(j=>!allowed(db[j]))?'Уберите товары из головной группы':r.sets.some(y=>y.ids.some(j=>!matches(db[j],r,y)))?'Перевыберите исполнения под новое условие':'';$('save').disabled=!!error;$('state').textContent=error||'Связей по правилу · '+n*r.items.length}
+function save(){if(idx<0)rules.push(r);else rules[idx]=r;list();msg('Правило сохранено')}
+function related(id){let a=new Set;for(let x of rules){let h=heads(x).map(d=>d.id);if(h.includes(id))x.items.forEach(j=>a.add(j));if(x.items.includes(id))h.forEach(j=>a.add(j))}return [...a].filter(j=>j!==id&&(j!==1||stock>0)).map(j=>db[j])}
+function resetFilters(){filters={q:'',from:'',to:'',p:''};page=0;sort=0}
+function catalog(m){mode=m;focusId=m?0:5;block='similar';resetFilters();screen(m+2,'Каталог товаров',`<section class=lk-card><div class=line><h2>Фильтры</h2><span class=chip>BLR　 /　 Дилер</span></div><div class=row><label><span>Наименование товара</span><input id=mainq placeholder="Поиск по каталогу" oninput="draw()"></label><label><span>Группа товаров</span><select onchange="catalog(+this.value)"><option value=0>Дверь входная</option><option value=1 ${m?'selected':''}>Ручка</option></select></label></div></section>
+<div class=line><label><input type=checkbox ${stock?'checked':''} onchange="stock=this.checked?3:0;page=0;draw()"> Демо · остаточная ручка 93 в наличии</label>${m?'<button class=yellow onclick="order()">Добавить выбранные в заказ</button>':'<small>Обычные заказные позиции видны при нулевом остатке</small>'}</div><section class=scroll id=results></section>`);draw()}
+function order(){let a=Object.keys(qty).filter(k=>qty[k]>0&&(+k!==1||stock));if(!a.length)return msg('Укажите количество');modal('<h2>Добавлено в демозаказ</h2>'+join(a.map(k=>'<p>'+db[k].n+' × '+qty[k]+'</p>')));qty={};draw()}
+function head(inner){return '<tr><th>Фото</th><th>Название</th>'+(mode?'<th>Количество</th>':'')+'<th>'+(inner?'<button class=link onclick="sort=sort===1?-1:1;refresh()">Цена '+(sort===1?'↑':sort===-1?'↓':'↕')+'</button>':'Цена «Дилер»')+'</th><th>Характеристика</th><th>Регион</th><th>Фильтры доступности</th></tr>'}
+function row(d,extra=''){return `<tr><td><span class="${d.g===door?'pic':'handle'}"></span></td><td>${d.n}<br>${extra}</td>${mode?`<td><input class=qty type=number min=0 step=1 placeholder="0" value="${qty[d.id]||''}" onchange="this.value=qty[${d.id}]=Math.max(0,Math.floor(+this.value))"></td>`:''}<td style="white-space:nowrap">${d.price.toFixed(2)} BYN</td><td>${d.id===1?'Остаточная · 3 шт.':'Заказная'}</td><td>BLR</td><td>РБ общий</td></tr>`}
+function reveal(id,b){block=focusId===id&&block===b?'':b;focusId=id;resetFilters();draw()}
+function draw(){let a=db.filter(d=>d.g===(mode?'Ручка':door)&&(d.id!==1||stock)&&contains(d.n,$('mainq').value));$('results').innerHTML='<table>'+head(false)+join(a.map(d=>{let b=d.id===focusId?block:'',links=related(d.id);let badges=`<button class=link onclick="reveal(${d.id},'desc')">Описание</button><button class="badge green" onclick="reveal(${d.id},'analog')">Есть аналоги</button> ${links.length?`<button class="badge ${b==='similar'?'active':''}" onclick="reveal(${d.id},'similar')">${b==='similar'?'Свернуть подходящие':'Есть подходящие'}</button>`:''}`
+return row(d,badges)+(b&&(b!=='similar'||links.length)?`<tr><td colspan=${mode?7:6} class=inner>${b==='desc'?d.p+' / '+d.s+' / '+d.m:b==='analog'?'Аналоги · '+db.find(o=>o.id!==d.id&&o.g===d.g&&o.id!==1).n:`<div class=line><h2>Подходящие товары <span id=total></span></h2><button class=link onclick="resetFilters();draw()">Сбросить фильтры</button></div><div class=row>${join(['q','from','to'].map((k,i)=>`<label><span>${['Наименование товара','Цена от','Цена до'][i]}</span><input type=${i?'number':'search'} value="${esc(filters[k])}" oninput="filters.${k}=this.value;page=0;refresh()"></label>`))}<label><span>Производитель</span>${sel(unique(links.map(x=>x.p)),filters.p,'Все','filters.p=this.value;page=0;refresh()')}</label></div><div id=sub></div>`}</td></tr>`:'')}))+'</table>'+(!a.length?'<p>Ничего не найдено</p>':'');refresh()}
+function refresh(){if(!$('sub'))return;let a=related(focusId).filter(d=>contains(d.n,filters.q)&&(!filters.p||d.p===filters.p)&&d.price>=+filters.from&&(!filters.to||d.price<=+filters.to)).sort((a,b)=>sort*(a.price-b.price));$('total').textContent='· '+a.length;$('sub').innerHTML=a.length?`<table>${head(true)}${join(a.slice(page*20,page*20+20).map(d=>row(d)))}</table><br><div class=line><small>${page*20+1}–${Math.min(a.length,20*(page+1))} из ${a.length}</small><div><button ${page?'':'disabled'} onclick="page--;refresh()">Назад</button>　${page+1}　<button ${20*(page+1)>=a.length?'disabled':''} onclick="page++;refresh();$('total').scrollIntoView()">Далее</button></div></div>`:'<p>По заданным условиям ничего не найдено</p>'}
+function guide(){modal(`<h2>Проверка совместимости</h2>
+<p>1. Откройте «КФ · Форма». У правила «Сталлер · хром» оставьте все серии и нажмите «Посмотреть отбор». В него входят 24 двери.</p>
+<p>2. В блоке «Подходящие товары» нажмите «Вставить пример», отметьте петлю, добавьте её и сохраните правило.</p>
+<p>3. Откройте «ЛК · Дверь». В списке появится петля. Включите наличие остаточной ручки 93 и проверьте, как изменится список.</p>
+<p>4. Откройте «ЛК · Ручка». Перейдите на следующую страницу подходящих дверей, укажите количество и нажмите «Добавить выбранные в заказ».</p>
+<small>Это демонстрация. Изменения видны только в этой вкладке. Перезагрузка возвращает исходные данные.</small>`)}
+switch(location.hash){
+case '#rules':list();break
+case '#door':catalog(0);break
+case '#handle':catalog(1);break
+default:edit(0)
+}
+</script></html>
