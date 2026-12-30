@@ -119,10 +119,10 @@ function save(){if(idx<0)rules.push(r);else rules[idx]=r;list();msg('Прави�
 function related(id){let a=new Set;for(let x of rules){let h=heads(x).map(d=>d.id);if(h.includes(id))x.items.forEach(j=>a.add(j));if(x.items.includes(id))h.forEach(j=>a.add(j))}return [...a].filter(j=>j!==id&&(j!==1||stock>0)).map(j=>db[j])}
 function resetFilters(){filters={from:'',to:'',p:''};page=0;sort=0}
 function catalog(m,fromOrder=!!m){mode=m;orderContext=fromOrder;focusId=m?0:5;block='similar';resetFilters();screen(m+2,'Каталог товаров',`<section class=lk-card><div class=line><h2>Фильтры</h2><span class=chip>BLR　 /　 Дилер</span></div><div class=row><label><span>Наименование товара</span><input id=mainq placeholder="Поиск по каталогу" oninput="draw()"></label><label><span>Группа товаров</span><select onchange="catalog(+this.value,orderContext)"><option value=0>Дверь входная</option><option value=1 ${m?'selected':''}>Ручка</option></select></label><label><span>Выберите склад</span><select id=warehouse onchange="warehouse=this.value;draw()"><option value="">Не выбран</option><option value="Основной склад РБ" ${warehouse?'selected':''}>Основной склад РБ</option></select></label></div></section>
-<div class=line><label><input type=checkbox ${stock?'checked':''} onchange="stock=this.checked?3:0;page=0;draw()"> Остаточная ручка 93 в наличии</label><label><input id=orderContext type=checkbox ${orderContext?'checked':''} onchange="orderContext=this.checked;draw()"> Каталог открыт из заказа</label><button id=addOrder class=yellow onclick="order()">Добавить выбранные в заказ</button></div><section class=scroll id=results></section>`);draw()}
+<div class=line id=orderActions style="justify-content:flex-end;${canOrder()?'':'display:none'}"><button id=addOrder class=yellow onclick="order()">Добавить выбранные в заказ</button></div><section class=scroll id=results></section>`);draw()}
 function canOrder(){return orderContext||!!warehouse}
 function visibleSelections(){return Object.keys(qty).filter(k=>qty[k]>0&&(+k!==1||stock))}
-function updateOrderButton(){let b=$('addOrder');if(b){b.hidden=!canOrder();b.disabled=!visibleSelections().length}}
+function updateOrderButton(){let b=$('addOrder');if(b){b.hidden=!canOrder();b.disabled=!visibleSelections().length;$('orderActions').style.display=canOrder()?'flex':'none'}}
 function setInnerQty(input,id){qty[id]=Math.min(id===1?stock:Number.MAX_SAFE_INTEGER,Math.max(0,Math.floor(+input.value)||0));input.value=qty[id]||'';updateOrderButton()}
 function order(){let a=visibleSelections();if(!a.length)return msg('Укажите количество');modal('<h2>Добавлено в заказ</h2>'+join(a.map(k=>'<p>'+db[k].n+' × '+qty[k]+'</p>')));qty={};draw()}
 function mainQuantity(d){return `<td class=main-quantity><input class=qty-main type=text inputmode=numeric autocomplete=off aria-label="Количество: ${esc(d.n)}" value="${qty[d.id]||''}" oninput="setMainQty(this,${d.id})"></td>`}
@@ -136,9 +136,9 @@ function refresh(){if(!$('sub'))return;let a=related(focusId).filter(d=>(!filter
 function guide(){modal(`<h2>Проверка совместимости</h2>
 <p>1. Откройте «КФ · Форма». У правила «Сталлер · хром» оставьте все серии и нажмите «Посмотреть отбор». В него входят 24 двери.</p>
 <p>2. В блоке «Совместимые товары» нажмите «Вставить пример», отметьте петлю, добавьте её и сохраните правило.</p>
-<p>3. Откройте «ЛК · Дверь». В списке появится петля. Включите наличие остаточной ручки 93 и проверьте, как изменится список. Выберите склад: в основной таблице появятся поля количества и остатки, а после заполнения количества станет доступно добавление в заказ.</p>
+<p>3. Откройте «ЛК · Дверь». В списке появится петля. В настройках сценария ниже включите наличие остаточной ручки 93 и проверьте, как изменится список. Выберите склад: в основной таблице появятся поля количества и остатки, а после заполнения количества станет доступно добавление в заказ.</p>
 <p>4. Откройте «ЛК · Ручка». Перейдите на следующую страницу совместимых дверей, укажите количество и нажмите «Добавить выбранные в заказ».</p>
-<small>Изменения видны только в этой вкладке. Перезагрузка возвращает исходные данные.</small>`)}
+<h3>Настройки сценария</h3><p><label><input type=checkbox ${stock?'checked':''} onchange="stock=this.checked?3:0;page=0;if($('results'))draw()"> Остаточная ручка 93 в наличии</label></p>${$('results')?`<p><label><input id=orderContext type=checkbox ${orderContext?'checked':''} onchange="orderContext=this.checked;draw()"> Каталог открыт из заказа</label></p>`:''}<small>Изменения видны только в этой вкладке. Перезагрузка возвращает исходные данные.</small>`)}
 switch(location.hash){
 case '#rules':list();break
 case '#door':catalog(0);break
